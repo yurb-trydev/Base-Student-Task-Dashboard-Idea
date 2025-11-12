@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Dashboard</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f9fafb;
+      color: #333;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      padding: 10px 15px;
+      text-align: center;
+      border-bottom: 1px solid #eee;
+    }
+
+    th {
+      background-color: #e7f1ff;
+      font-weight: bold;
+    }
+
+    tr:hover {
+      background-color: #f1f7ff;
+    }
+
+    input[type="text"], input[type="date"], input[type="time"], select {
+      width: 100%;
+      padding: 5px 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 0.9em;
+    }
+
+    select {
+      cursor: pointer;
+    }
+
+    /* Priority color indicators */
+    .high { background-color: #f8d7da; }
+    .medium { background-color: #fff3cd; }
+    .low { background-color: #d4edda; }
+
+    /* Status color indicators */
+    .pending { background-color: #fcefb4; }
+    .completed { background-color: #d4edda; }
+    .overdue { background-color: #f8d7da; }
+
+    /* Button */
+    button {
+      margin-top: 15px;
+      padding: 8px 16px;
+      border: none;
+      background-color: #4a90e2;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9em;
+    }
+
+    button:hover {
+      background-color: #357abd;
+    }
+  </style>
+</head>
+<body>
+  <h1>Task Dashboard</h1>
+
+  <table id="taskTable">
+    <thead>
+      <tr>
+        <th>Course Name</th>
+        <th>Task</th>
+        <th>Instructions are in...</th>
+        <th>Date Given</th>
+        <th>Date Deadline</th>
+        <th>Time Deadline</th>
+        <th>Priority</th>
+        <th>Status</th>
+        <th>Mode of Submission</th>
+        <th>Date Completed</th>
+        <th>Date Submitted</th>
+        <th>Proof of Work (Link)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Default empty rows -->
+      <tr>
+        <td><input type="text" placeholder="Enter course"></td>
+        <td><input type="text" placeholder="Enter task"></td>
+        <td><input type="text" placeholder="Platform (e.g. GC, GDocs)"></td>
+        <td><input type="date"></td>
+        <td><input type="date"></td>
+        <td><input type="text" placeholder="e.g. 5:00 PM"></td>
+        <td>
+          <select>
+            <option value="">Select</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+        </td>
+        <td>
+          <select>
+            <option value="">Select</option>
+            <option value="pending">Pending</option>
+            <option value="completed">Completed</option>
+            <option value="overdue">Overdue</option>
+          </select>
+        </td>
+        <td>
+          <select>
+            <option value="">Select</option>
+            <option>GC</option>
+            <option>F2F</option>
+            <option>Messenger</option>
+            <option>Unknown</option>
+          </select>
+        </td>
+        <td><input type="date"></td>
+        <td><input type="date"></td>
+        <td><input type="text" placeholder="Paste link"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <button onclick="addRow()">+ Add Row</button>
+
+  <script>
+    function addRow() {
+      const table = document.getElementById("taskTable").getElementsByTagName("tbody")[0];
+      const newRow = table.insertRow();
+      newRow.innerHTML = `
+        <td><input type="text" placeholder="Enter course"></td>
+        <td><input type="text" placeholder="Enter task"></td>
+        <td><input type="text" placeholder="Platform (e.g. GC, GDocs)"></td>
+        <td><input type="date"></td>
+        <td><input type="date"></td>
+        <td><input type="text" placeholder="e.g. 5:00 PM"></td>
+        <td>
+          <select>
+            <option value="">Select</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+        </td>
+        <td>
+          <select>
+            <option value="">Select</option>
+            <option value="pending">Pending</option>
+            <option value="completed">Completed</option>
+            <option value="overdue">Overdue</option>
+          </select>
+        </td>
+        <td>
+          <select>
+            <option value="">Select</option>
+            <option>GC</option>
+            <option>F2F</option>
+            <option>Messenger</option>
+            <option>Unknown</option>
+          </select>
+        </td>
+        <td><input type="date"></td>
+        <td><input type="date"></td>
+        <td><input type="text" placeholder="Paste link"></td>
+      `;
+    }
+  </script>
+</body>
+</html>
+
